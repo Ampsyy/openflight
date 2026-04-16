@@ -141,6 +141,17 @@
   font-weight: 700;
 }
 
+.nav__badge--experimental {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--color-warning);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-size: 0.5rem;
+  padding: 0 0.3rem;
+  min-width: auto;
+  height: auto;
+  line-height: 1.4;
+}
+
 .nav__button--recording {
   border-color: rgba(248, 113, 113, 0.4);
 }

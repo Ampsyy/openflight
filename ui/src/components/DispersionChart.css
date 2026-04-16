@@ -1,0 +1,259 @@
+/* Dispersion Chart */
+.dispersion {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  gap: var(--space-sm);
+}
+
+.dispersion--empty {
+  align-items: center;
+  justify-content: center;
+}
+
+.dispersion__empty-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: var(--space-sm) 0 0;
+}
+
+.dispersion__empty-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: var(--space-xs) 0 0;
+}
+
+/* Header */
+.dispersion__header {
+  flex-shrink: 0;
+}
+
+.dispersion__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dispersion__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-cream);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.dispersion__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--radius-sm);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-warning);
+  text-transform: uppercase;
+}
+
+.dispersion__no-angle-hint {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  margin: var(--space-xs) 0 0;
+  opacity: 0.7;
+}
+
+/* Club filters */
+.dispersion__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dispersion__filter {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid rgba(245, 240, 230, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dispersion__filter--active {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.3);
+  color: var(--color-gold);
+}
+
+/* Chart */
+.dispersion__chart-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dispersion__svg {
+  width: 100%;
+  height: 100%;
+  max-height: 500px;
+}
+
+/* Grid */
+.dispersion__grid-line {
+  stroke: rgba(245, 240, 230, 0.06);
+  stroke-width: 1;
+}
+
+.dispersion__grid-line--center {
+  stroke: rgba(212, 175, 55, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+/* Axis labels */
+.dispersion__axis-label {
+  font-size: 10px;
+  fill: rgba(245, 240, 230, 0.35);
+  font-family: var(--font-body);
+}
+
+.dispersion__axis-label--right {
+  text-anchor: end;
+}
+
+.dispersion__axis-label--center {
+  text-anchor: middle;
+}
+
+.dispersion__axis-title {
+  font-size: 9px;
+  fill: rgba(245, 240, 230, 0.25);
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.dispersion__axis-title--center {
+  text-anchor: middle;
+}
+
+/* Average crosshair */
+.dispersion__avg-crosshair line {
+  stroke: rgba(212, 175, 55, 0.4);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+/* Shot dots */
+.dispersion__dot {
+  transition: r 0.2s ease;
+  cursor: default;
+}
+
+.dispersion__dot:hover {
+  r: 8;
+}
+
+.dispersion__dot--latest {
+  filter: drop-shadow(0 0 6px var(--color-gold-glow));
+}
+
+.dispersion__dot-ring {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.5;
+  opacity: 0.5;
+  animation: dot-ring-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dot-ring-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    r: 12;
+  }
+  50% {
+    opacity: 0.2;
+    r: 16;
+  }
+}
+
+/* Summary stats */
+.dispersion__stats {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.dispersion__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(245, 240, 230, 0.03);
+  border: 1px solid rgba(245, 240, 230, 0.08);
+  border-radius: var(--radius-sm);
+}
+
+.dispersion__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-cream);
+  line-height: 1.2;
+}
+
+.dispersion__stat-label {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* Landscape 7" screen (800x480) */
+@media (max-height: 500px) {
+  .dispersion {
+    gap: var(--space-xs);
+  }
+
+  .dispersion__title {
+    font-size: 0.8125rem;
+  }
+
+  .dispersion__badge {
+    font-size: 0.5rem;
+    padding: 1px 6px;
+  }
+
+  .dispersion__filter {
+    padding: 3px 8px;
+    font-size: 0.625rem;
+  }
+
+  .dispersion__svg {
+    max-height: 280px;
+  }
+
+  .dispersion__stat-value {
+    font-size: 1rem;
+  }
+
+  .dispersion__stat-label {
+    font-size: 0.5rem;
+  }
+
+  .dispersion__stat {
+    padding: 2px var(--space-xs);
+  }
+}

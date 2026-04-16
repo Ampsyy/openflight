@@ -4,6 +4,7 @@ import { ShotDisplay } from './components/ShotDisplay';
 import { StatsView } from './components/StatsView';
 import { ShotList } from './components/ShotList';
 import { DebugPanel } from './components/DebugPanel';
+import { DispersionChart } from './components/DispersionChart';
 import { CameraFeed } from './components/CameraFeed';
 import { ConnectionStatus } from './components/ConnectionStatus';
 import { ClubPicker } from './components/ClubPicker';
@@ -24,7 +25,7 @@ import Logo from './logo/Logo';
 
 import './App.css';
 
-type View = 'live' | 'stats' | 'shots' | 'camera' | 'debug';
+type View = 'live' | 'stats' | 'shots' | 'dispersion' | 'camera' | 'debug';
 
 // Navigation icons as inline SVGs for better control
 const Icons = {
@@ -43,6 +44,16 @@ const Icons = {
   shots: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
       <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  dispersion: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="12" cy="12" r="2" />
+      <circle cx="8" cy="9" r="1.5" />
+      <circle cx="15" cy="8" r="1.5" />
+      <circle cx="10" cy="15" r="1.5" />
+      <circle cx="16" cy="14" r="1.5" />
+      <circle cx="12" cy="12" r="9" strokeDasharray="4 3" />
     </svg>
   ),
   camera: (
@@ -207,6 +218,14 @@ function AppContent() {
           {shots.length > 0 && <span className="nav__badge">{shots.length}</span>}
         </button>
         <button
+          className={`nav__button ${currentView === 'dispersion' ? 'nav__button--active' : ''}`}
+          onClick={() => setCurrentView('dispersion')}
+        >
+          {Icons.dispersion}
+          <span>Spread</span>
+          <span className="nav__badge nav__badge--experimental">EXP</span>
+        </button>
+        <button
           className={`nav__button ${currentView === 'camera' ? 'nav__button--active' : ''} ${cameraStatus.streaming ? 'nav__button--streaming' : ''}`}
           onClick={() => setCurrentView('camera')}
         >
@@ -238,6 +257,7 @@ function AppContent() {
         )}
         {currentView === 'stats' && <StatsView shots={shots} onClearSession={clearSession} />}
         {currentView === 'shots' && <ShotList shots={shots} />}
+        {currentView === 'dispersion' && <DispersionChart shots={shots} />}
         {currentView === 'camera' && (
           <CameraFeed cameraStatus={cameraStatus} onToggleCamera={toggleCamera} onToggleStream={toggleCameraStream} />
         )}
