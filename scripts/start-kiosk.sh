@@ -270,7 +270,7 @@ SERVER_PID=$!
 
 # Wait for server to be ready
 log "Waiting for server to start..."
-for i in {1..30}; do
+for i in {1..120}; do
     if curl -s "http://$HOST:$PORT" > /dev/null 2>&1; then
         break
     fi
